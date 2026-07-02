@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý Danh mục - LUXE HOME</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="css/admin-common.css"/>
+<link rel="stylesheet" href="css/danh-muc.css"/>
+<script src="js/danh-muc.js"></script>
+<script src="js/admin-common.js" defer></script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="bg-primary-container text-on-primary-fixed fixed left-0 top-0 h-screen w-sidebar-width border-r border-outline-variant flex flex-col py-stack-lg z-20 hidden md:flex">
+<!-- Header -->
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary">LUXE HOME</h1>
+<p class="font-body-sm text-body-sm text-on-primary-container mt-1">Quản trị hệ thống</p>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 overflow-y-auto px-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 rounded-DEFAULT transition-all cursor-pointer" href="tong-quan.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Tổng quan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 rounded-DEFAULT transition-all cursor-pointer" href="san-pham.html">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 border-l-4 border-secondary text-on-primary bg-on-primary-fixed-variant/10 rounded-r-DEFAULT transition-all cursor-pointer" href="danh-muc.html">
+<span class="material-symbols-outlined" data-weight="fill">category</span>
+<span class="font-body-md text-body-md font-medium">Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 rounded-DEFAULT transition-all cursor-pointer" href="don-hang.html">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-body-md text-body-md">Đơn hàng</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 rounded-DEFAULT transition-all cursor-pointer" href="khach-hang.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Khách hàng</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 rounded-DEFAULT transition-all cursor-pointer" href="khuyen-mai.html">
+<span class="material-symbols-outlined">local_offer</span>
+<span class="font-body-md text-body-md">Khuyến mãi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 rounded-DEFAULT transition-all cursor-pointer" href="bao-cao.html">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Báo cáo</span>
+</a>
+</nav>
+<!-- Footer Navigation -->
+<div class="px-4 mt-auto border-t border-on-primary-fixed-variant/20 pt-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 rounded-DEFAULT transition-all cursor-pointer" href="tong-quan.html#cai-dat">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Cài đặt</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/10 rounded-DEFAULT transition-all cursor-pointer" href="../khach-hang/dang-nhap.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Đăng xuất</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-sidebar-width min-h-screen relative w-full">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center h-16 px-margin-desktop sticky top-0 z-10 w-full">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant p-2 -ml-2 rounded-full hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-sm text-headline-sm font-bold text-primary md:hidden">LUXE HOME</div>
+<!-- Search -->
+<div class="hidden md:flex relative w-64 lg:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full font-body-md text-body-md text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20 transition-all" placeholder="Tìm kiếm danh mục..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<a class="hidden lg:flex font-body-sm text-body-sm text-primary border border-outline-variant px-4 py-2 rounded-full hover:bg-surface-container-low transition-colors" href="../khach-hang/trang-chu.html">
+                    Xem website
+                </a>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors cursor-pointer relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors cursor-pointer">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A professional, modern studio portrait of an administrative professional, warm lighting, neutral gray background, representing an Admin Avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD48lA8E73tL6Rjqspf3ibuB52uoRYnRlIRlH8fIWAqXaFUJGboUP8xmsbxzPSQ-buVTbb1KCnKHJPsVNmku2sGFqY9Bzy1q_J8xz1liqdFzgpIt4D8Ilp6lox9eJeNWrPL_ZJNGhHW6_ZpQHIMr6m7LpgQUzFe0fT-zvrmR_l6v5LBnJdLQwUOawDJLZcSV3ieUllbq9LghKgISbX0wgpoz864BaydqB9U6D5PdTySOsOcpYLnV4j5T2IeRYCBoKGQNDU8VtuyE7Y"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop w-full max-w-container-max mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-stack-lg">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background">Danh mục</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Quản lý và tổ chức các nhóm sản phẩm</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT font-body-md text-body-md text-on-surface hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+                        Lọc
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-secondary text-on-secondary rounded-DEFAULT font-body-md text-body-md font-medium hover:bg-secondary-fixed-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Thêm danh mục
+                    </button>
+</div>
+</div>
+<!-- Dashboard / Bento Grid Layout for Categories -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Category Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-[0_4px_20px_rgba(10,25,47,0.06)] transition-all group relative">
+<div class="h-32 w-full bg-surface-container-low relative overflow-hidden">
+<img class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500" data-alt="Tủ lạnh LG Side by Side Inverter 635L InstaView" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-d6L8eiYmjZC0XkZrDieoUxemLXE60WwvzFwjxhUUnHtIsvo9hg-X7BndwDgjUSBWQGrNG0bynKFsYagcIg3yBlcJkyTkU1BCIeZ9cY-qyd74iL4_-CEsFHhDIhwy86gusMIwAfWS3m7XCzuzzciFV5nXyrsdBb2TS8zoF1DULH4FR9Uf4FoScTNZo0kZFkIt-41iHJN2VUnbfPcAsDUhfC0vS_lJQdm_ZQG4-miRC2eHunRLcuaazetiruApCBdJN3ZGDDhHBwQ"/>
+<div class="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-surface-container-lowest rounded-full flex items-center justify-center text-on-surface hover:text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+<button class="w-8 h-8 bg-surface-container-lowest rounded-full flex items-center justify-center text-on-surface hover:text-error shadow-sm">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tủ lạnh</h3>
+<span class="px-2 py-0.5 bg-[#d1fae5] text-[#065f46] rounded-full font-label-md text-label-md">Hiển thị</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">Các dòng tủ lạnh cao cấp, side-by-side, và âm tủ.</p>
+<div class="flex items-center gap-2 pt-3 border-t border-surface-container-highest">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">inventory_2</span>
+<span class="font-data-mono text-data-mono text-on-surface">124</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant ml-1">Sản phẩm</span>
+</div>
+</div>
+</div>
+<!-- Category Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-[0_4px_20px_rgba(10,25,47,0.06)] transition-all group relative">
+<div class="h-32 w-full bg-surface-container-low relative overflow-hidden">
+<img class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500" data-alt="Máy giặt sấy thông minh AI Samsung 11kg/7kg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYctpuoAkp77Na6FgYtxQBx1vg9URAhaKMQU7ikt7ZIpZ05CCAxTAnCyn_pLpr80DFW7SQ4D_IihgXxPEHotITd6jtcYU2M7t7MVZ7UmHKSe6MT6hHXKx0YEMhR1LNinEkdnR8SpJ2-pSZUOFQumfMJQKSyQIstO5aI4kwsqHSoKf4iSxDUKqQZ4azVWOjdusrEWyqcXZgscgL0zbBe75n_EGyXP73N52C4Vw0cn-M5Net21-b0A8vtxmBTx4wgx0gJWRQGOkPOxw"/>
+<div class="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-surface-container-lowest rounded-full flex items-center justify-center text-on-surface hover:text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+<button class="w-8 h-8 bg-surface-container-lowest rounded-full flex items-center justify-center text-on-surface hover:text-error shadow-sm">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Máy giặt</h3>
+<span class="px-2 py-0.5 bg-[#d1fae5] text-[#065f46] rounded-full font-label-md text-label-md">Hiển thị</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">Máy giặt lồng ngang, máy giặt sấy và công nghệ AI thông minh.</p>
+<div class="flex items-center gap-2 pt-3 border-t border-surface-container-highest">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">inventory_2</span>
+<span class="font-data-mono text-data-mono text-on-surface">86</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant ml-1">Sản phẩm</span>
+</div>
+</div>
+</div>
+<!-- Category Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-[0_4px_20px_rgba(10,25,47,0.06)] transition-all group relative">
+<div class="h-32 w-full bg-surface-container-low relative overflow-hidden">
+<img class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500" data-alt="Máy hút bụi không dây Dyson V15 Detect Absolute" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ0W1E_Uzc4Pu0FwzKjts3daemRz-BDpwhpOBMRJJA231U0jC2rfQ9hn-NFk2vASkrX26wh2cYVsOgoEEcjpmABTQEwUA1JKpNxqcPzqA6nyIAN7cbKq5OqY5VLoaBsovilWx9ETWPFAZhg8_jjv41fH-_r80nCuywj0RCo0cfo7XnxjAxiDeBDVjO1eMCjNnAqeDKRPIg_i9wpCh4WJtilTPqRhzQ7TCfbysmX_KJfYcVDMn9nti49vwg6KzcHf273oy7tTjg848"/>
+<div class="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-surface-container-lowest rounded-full flex items-center justify-center text-on-surface hover:text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+<button class="w-8 h-8 bg-surface-container-lowest rounded-full flex items-center justify-center text-on-surface hover:text-error shadow-sm">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Máy hút bụi</h3>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded-full font-label-md text-label-md">Đã ẩn</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">Máy hút bụi không dây công suất cao dành cho gia đình hiện đại.</p>
+<div class="flex items-center gap-2 pt-3 border-t border-surface-container-highest">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">inventory_2</span>
+<span class="font-data-mono text-data-mono text-on-surface">105</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant ml-1">Sản phẩm</span>
+</div>
+</div>
+</div>
+<!-- Category Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden hover:shadow-[0_4px_20px_rgba(10,25,47,0.06)] transition-all group relative">
+<div class="h-32 w-full bg-surface-container-low relative overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500" data-alt="Lò nướng âm tủ Bosch Serie 8 VarioSteam" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzDTFyXN94LhyMRqmZvZykAtdIwZGIQX4JSeo7cWX5irbHuM_HJ1tmBT6ELXeRDIPnt7_KlXme1RkKT0TIvfjVA752Rzsqg0aKXZunHBW0Yi0M9dIpX1GEscJADMRc6_lb8a6eeuV6zxR4ZYXh6NKgoT68fDUKW6H5l10Ki6lWOT5wEXHJT-o7rxPGSxfylRN7A0hRrUNkekhOh4DRAKQyzb6Hnko40BB7Gh6w3QsLm-ZOaqA5-ErjZi7zJDBHPPeigpXaymAxqVs"/>
+<div class="absolute top-3 right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-surface-container-lowest rounded-full flex items-center justify-center text-on-surface hover:text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+<button class="w-8 h-8 bg-surface-container-lowest rounded-full flex items-center justify-center text-on-surface hover:text-error shadow-sm">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Lò nướng</h3>
+<span class="px-2 py-0.5 bg-[#d1fae5] text-[#065f46] rounded-full font-label-md text-label-md">Hiển thị</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">Lò nướng âm tủ cao cấp, tích hợp công nghệ hơi nước.</p>
+<div class="flex items-center gap-2 pt-3 border-t border-surface-container-highest">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">inventory_2</span>
+<span class="font-data-mono text-data-mono text-on-surface">54</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant ml-1">Sản phẩm</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Alternative List View (Data Table style) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="px-6 py-4 border-b border-surface-container-highest bg-surface-container-low/50 flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tất cả danh mục</h3>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button class="w-8 h-8 rounded-DEFAULT bg-secondary-fixed border border-secondary text-on-secondary-fixed flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-3 font-label-md text-label-md uppercase text-on-surface-variant w-[80px]">Mã</th>
+<th class="px-6 py-3 font-label-md text-label-md uppercase text-on-surface-variant">Thông tin danh mục</th>
+<th class="px-6 py-3 font-label-md text-label-md uppercase text-on-surface-variant w-[150px] text-right">Số lượng SP</th>
+<th class="px-6 py-3 font-label-md text-label-md uppercase text-on-surface-variant w-[150px]">Trạng thái</th>
+<th class="px-6 py-3 font-label-md text-label-md uppercase text-on-surface-variant w-[120px] text-right">Hành động</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-data-mono text-data-mono text-on-surface-variant">#C01</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-DEFAULT bg-surface-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-contain p-1" data-alt="Tủ lạnh LG Side by Side Inverter 635L InstaView" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-d6L8eiYmjZC0XkZrDieoUxemLXE60WwvzFwjxhUUnHtIsvo9hg-X7BndwDgjUSBWQGrNG0bynKFsYagcIg3yBlcJkyTkU1BCIeZ9cY-qyd74iL4_-CEsFHhDIhwy86gusMIwAfWS3m7XCzuzzciFV5nXyrsdBb2TS8zoF1DULH4FR9Uf4FoScTNZo0kZFkIt-41iHJN2VUnbfPcAsDUhfC0vS_lJQdm_ZQG4-miRC2eHunRLcuaazetiruApCBdJN3ZGDDhHBwQ"/>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface mb-0.5">Tủ lạnh</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Danh mục cha</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-mono text-data-mono text-on-surface text-right">124</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-[#d1fae5] text-[#065f46] rounded-full font-label-md text-label-md inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>
+                                        Hiển thị
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-secondary transition-colors" title="Chỉnh sửa">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors" title="Ẩn">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors" title="Xóa">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors group bg-surface-container-lowest">
+<td class="px-6 py-4 font-data-mono text-data-mono text-on-surface-variant">#C02</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-DEFAULT bg-surface-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-contain p-1" data-alt="Máy giặt sấy thông minh AI Samsung 11kg/7kg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYctpuoAkp77Na6FgYtxQBx1vg9URAhaKMQU7ikt7ZIpZ05CCAxTAnCyn_pLpr80DFW7SQ4D_IihgXxPEHotITd6jtcYU2M7t7MVZ7UmHKSe6MT6hHXKx0YEMhR1LNinEkdnR8SpJ2-pSZUOFQumfMJQKSyQIstO5aI4kwsqHSoKf4iSxDUKqQZ4azVWOjdusrEWyqcXZgscgL0zbBe75n_EGyXP73N52C4Vw0cn-M5Net21-b0A8vtxmBTx4wgx0gJWRQGOkPOxw"/>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface mb-0.5">Máy giặt</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Danh mục cha</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-mono text-data-mono text-on-surface text-right">86</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-[#d1fae5] text-[#065f46] rounded-full font-label-md text-label-md inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#059669]"></span>
+                                        Hiển thị
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-secondary transition-colors" title="Chỉnh sửa">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors" title="Ẩn">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors" title="Xóa">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-data-mono text-data-mono text-on-surface-variant">#C03</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-DEFAULT bg-surface-container overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-contain p-1" data-alt="Máy hút bụi không dây Dyson V15 Detect Absolute" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ0W1E_Uzc4Pu0FwzKjts3daemRz-BDpwhpOBMRJJA231U0jC2rfQ9hn-NFk2vASkrX26wh2cYVsOgoEEcjpmABTQEwUA1JKpNxqcPzqA6nyIAN7cbKq5OqY5VLoaBsovilWx9ETWPFAZhg8_jjv41fH-_r80nCuywj0RCo0cfo7XnxjAxiDeBDVjO1eMCjNnAqeDKRPIg_i9wpCh4WJtilTPqRhzQ7TCfbysmX_KJfYcVDMn9nti49vwg6KzcHf273oy7tTjg848"/>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface mb-0.5">Máy hút bụi</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Danh mục cha</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-data-mono text-data-mono text-on-surface text-right">105</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded-full font-label-md text-label-md inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                        Đã ẩn
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-secondary transition-colors" title="Chỉnh sửa">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors" title="Hiển thị">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors" title="Xóa">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 border-t border-surface-container-highest flex items-center justify-between">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                        Hiển thị 1-10 của 45 danh mục
+                    </div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-DEFAULT bg-secondary-fixed text-on-secondary-fixed font-data-mono text-data-mono">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-DEFAULT text-on-surface hover:bg-surface-container-low transition-colors font-data-mono text-data-mono">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-DEFAULT text-on-surface hover:bg-surface-container-low transition-colors font-data-mono text-data-mono">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-on-surface-variant">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-DEFAULT text-on-surface hover:bg-surface-container-low transition-colors font-data-mono text-data-mono">5</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

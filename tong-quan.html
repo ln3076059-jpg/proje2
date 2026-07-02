@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LUXE HOME - Tổng quan quản trị</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="css/admin-common.css"/>
+<link rel="stylesheet" href="css/tong-quan.css"/>
+<script src="js/tong-quan.js"></script>
+<script src="js/admin-common.js" defer></script>
+</head>
+<body class="font-body-md text-body-md text-on-surface antialiased bg-background">
+<!-- TopNavBar -->
+<header class="fixed docked full-width top-0 z-40 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-margin-desktop ml-sidebar-width w-[calc(100%-280px)] hidden md:flex">
+<!-- Search -->
+<div class="flex-1 max-w-md">
+<div class="relative flex items-center w-full h-10 rounded bg-surface-container-low border border-outline-variant focus-within:border-secondary focus-within:ring-1 focus-within:ring-secondary/20 transition-all overflow-hidden">
+<div class="grid place-items-center h-full w-10 text-outline">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="peer h-full w-full outline-none text-body-md font-body-md text-on-surface bg-transparent pr-2" id="search" placeholder="Tìm kiếm..." type="text"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="text-primary font-label-md text-label-md px-4 py-2 border border-primary rounded hover:bg-surface-container-low transition-colors uppercase tracking-wider">
+                Xem website
+            </button>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-low transition-colors relative cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container-low transition-colors cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<button class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:scale-95 transition-transform">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a female administrator in her 30s, wearing a smart casual dark navy blazer. The lighting is bright and even, suited for a corporate profile picture. The background is a plain, light grey wall. The image conveys approachability and competence, aligning with a high-end corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGc4Q7-0rWznFOrfO75CICE8YVshXf0aSxtZEB7N1rrA5qM_W2VLZFjni8rnhAiWVVsd-6Lf361uFjuRH0tekmDuniJaxDG95-swFt40p5-EesYp3DtZqlsGwZCnXFM06UTaY6iO03JniOSzndQPKDt6dooq09egZkpuxlxGwrSI1wgPwA8F2oaZYWAMRE4WAPksztWsVDyvI3TtRvYOi6z6Gk1Va02VLv1_gIGQ-fLNGt79A0JDKGhf-6YKzQOwQN_MxSmp5nfQ8"/>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width z-50 bg-primary-container dark:bg-primary-container border-r border-outline-variant dark:border-outline flat no shadows flex flex-col py-stack-lg hidden md:flex">
+<!-- Brand -->
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-white flex items-center justify-center overflow-hidden shrink-0">
+<img alt="LUXE HOME Logo" class="w-8 h-8 object-contain" data-alt="A minimalist geometric logo design for a premium brand named LUXE HOME. The logo features a stylized letter L intersecting with a house silhouette in a monochromatic color scheme of deep navy and white. The design is sleek, modern, and highly legible, suitable for high-end administrative software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvwnYRF3RPtW-McFrzUL4_pViXx6XUIKXDAibrNItA5ZzoeBbc3XqSXqHxfXeYBHBgLSrdObfdufwqfiYBTbD75I2xoI5_m-lzctHga5J9UFk1PeoXphXkX0Wn9U6bCVvuvaUKvzd6Ke-yJuL3Hf5SG9zoFK4uKQd3VO8rq9IKTHNsad6sFnYj5QZP3XeVgL9FrOPFXRBDWVX6ogz9q-WYWASB2gFcodMPfRffjtDPa3k8R7GwEWvy14-wRZQYfzL-3F-VKv_zWPw"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary dark:text-inverse-primary leading-tight">LUXE HOME</h1>
+<p class="font-body-sm text-body-sm text-on-primary-container/70">Quản trị hệ thống</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 border-l-4 border-secondary text-on-primary bg-on-primary-fixed-variant/10 rounded-r-lg cursor-pointer active:opacity-80 transition-all" href="tong-quan.html">
+<span class="material-symbols-outlined icon-fill">dashboard</span>
+<span class="font-body-md text-body-md font-medium">Tổng quan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 border-l-4 border-transparent rounded-r-lg cursor-pointer active:opacity-80 transition-all" href="san-pham.html">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 border-l-4 border-transparent rounded-r-lg cursor-pointer active:opacity-80 transition-all" href="danh-muc.html">
+<span class="material-symbols-outlined">category</span>
+<span class="font-body-md text-body-md">Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 border-l-4 border-transparent rounded-r-lg cursor-pointer active:opacity-80 transition-all" href="don-hang.html">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-body-md text-body-md">Đơn hàng</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 border-l-4 border-transparent rounded-r-lg cursor-pointer active:opacity-80 transition-all" href="khach-hang.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-body-md text-body-md">Khách hàng</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 border-l-4 border-transparent rounded-r-lg cursor-pointer active:opacity-80 transition-all" href="khuyen-mai.html">
+<span class="material-symbols-outlined">local_offer</span>
+<span class="font-body-md text-body-md">Khuyến mãi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 border-l-4 border-transparent rounded-r-lg cursor-pointer active:opacity-80 transition-all" href="bao-cao.html">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Báo cáo</span>
+</a>
+</nav>
+<!-- Footer -->
+<div class="mt-auto px-2 pt-4 border-t border-on-primary-fixed-variant/20 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 border-l-4 border-transparent rounded-r-lg cursor-pointer active:opacity-80 transition-all" href="tong-quan.html#cai-dat">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Cài đặt</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 border-l-4 border-transparent rounded-r-lg cursor-pointer active:opacity-80 transition-all" href="../khach-hang/dang-nhap.html">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Đăng xuất</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[280px] pt-16 min-h-screen">
+<div class="max-w-[1440px] mx-auto p-margin-mobile md:p-margin-desktop space-y-gutter">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-display-lg text-display-lg font-bold text-on-surface">Tổng quan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Hoạt động kinh doanh hôm nay, 24 Thg 10, 2023</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface border border-outline-variant rounded text-on-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md uppercase">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        Hôm nay
+                        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-secondary text-on-secondary rounded hover:bg-secondary/90 transition-colors font-label-md text-label-md uppercase">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Xuất báo cáo
+                    </button>
+</div>
+</div>
+<!-- Metric Cards (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start mb-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">Tổng doanh thu</p>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<h3 class="font-headline-md text-headline-md font-bold font-data-mono">124,500,000 ₫</h3>
+<div class="flex items-center text-emerald-600 gap-1 mb-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label-md text-label-md">12.5%</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start mb-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">Đơn hàng mới</p>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<h3 class="font-headline-md text-headline-md font-bold font-data-mono">48</h3>
+<div class="flex items-center text-emerald-600 gap-1 mb-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label-md text-label-md">5.2%</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex justify-between items-start mb-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">Khách hàng mới</p>
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+</div>
+</div>
+<div class="flex items-end justify-between">
+<h3 class="font-headline-md text-headline-md font-bold font-data-mono">12</h3>
+<div class="flex items-center text-error gap-1 mb-1">
+<span class="material-symbols-outlined text-[16px]">trending_down</span>
+<span class="font-label-md text-label-md">2.1%</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest border border-error/30 p-6 rounded-lg hover:bg-error-container/20 transition-colors relative overflow-hidden">
+<div class="absolute right-0 top-0 w-16 h-16 bg-error/5 rounded-bl-full"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-body-sm text-body-sm text-on-surface-variant uppercase tracking-wider">Sắp hết hàng</p>
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+</div>
+<div class="flex items-end justify-between relative z-10">
+<h3 class="font-headline-md text-headline-md font-bold font-data-mono text-error">8 <span class="text-body-sm font-normal text-on-surface-variant">sản phẩm</span></h3>
+<a class="font-label-md text-label-md text-error hover:underline uppercase" href="tong-quan.html">Xem ngay</a>
+</div>
+</div>
+</div>
+<!-- Main Dashboard Area (Asymmetric Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left Column (Wider - Charts & Tables) -->
+<div class="lg:col-span-2 space-y-gutter">
+<!-- Chart Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Doanh thu 7 ngày qua</h3>
+<button class="text-outline hover:text-on-surface">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="w-full h-72 bg-surface-container-low/50 rounded flex items-center justify-center border border-outline-variant/50 relative overflow-hidden">
+<!-- Placeholder for Chart -->
+<div class="absolute bottom-0 left-0 w-full h-[80%] flex items-end justify-between px-4 pb-0 opacity-50">
+<div class="w-[10%] h-[30%] bg-primary-fixed-dim/40 rounded-t"></div>
+<div class="w-[10%] h-[50%] bg-primary-fixed-dim/40 rounded-t"></div>
+<div class="w-[10%] h-[40%] bg-primary-fixed-dim/40 rounded-t"></div>
+<div class="w-[10%] h-[70%] bg-primary-fixed-dim/40 rounded-t"></div>
+<div class="w-[10%] h-[60%] bg-primary-fixed-dim/40 rounded-t"></div>
+<div class="w-[10%] h-[90%] bg-primary-fixed-dim/40 rounded-t"></div>
+<div class="w-[10%] h-[80%] bg-primary/20 rounded-t border-t-2 border-primary"></div>
+</div>
+<span class="text-on-surface-variant font-body-sm text-body-sm relative z-10">[Biểu đồ đường - Khu vực tích hợp Chart.js/D3]</span>
+</div>
+</div>
+<!-- Recent Orders Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Đơn hàng gần đây</h3>
+<a class="font-label-md text-label-md text-primary hover:underline uppercase" href="don-hang.html">Xem tất cả</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Mã ĐH</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Khách hàng</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Sản phẩm</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Tổng tiền</th>
+<th class="p-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Trạng thái</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container-lowest/50 transition-colors">
+<td class="p-4 font-data-mono font-medium text-primary">#ORD-0921</td>
+<td class="p-4">Nguyễn Văn A</td>
+<td class="p-4 text-on-surface-variant">Tủ lạnh LG InstaView...</td>
+<td class="p-4 text-right font-data-mono">34,990,000 ₫</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed">Đang giao</span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container-lowest/50 transition-colors bg-surface-bright">
+<td class="p-4 font-data-mono font-medium text-primary">#ORD-0920</td>
+<td class="p-4">Trần Thị B</td>
+<td class="p-4 text-on-surface-variant">Máy giặt sấy Samsung AI...</td>
+<td class="p-4 text-right font-data-mono">18,590,000 ₫</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Hoàn thành</span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/50 hover:bg-surface-container-lowest/50 transition-colors">
+<td class="p-4 font-data-mono font-medium text-primary">#ORD-0919</td>
+<td class="p-4">Lê Hoàng C</td>
+<td class="p-4 text-on-surface-variant">Máy hút bụi Dyson V15...</td>
+<td class="p-4 text-right font-data-mono">21,990,000 ₫</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-secondary-fixed text-on-secondary-fixed">Chờ xử lý</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest/50 transition-colors bg-surface-bright">
+<td class="p-4 font-data-mono font-medium text-primary">#ORD-0918</td>
+<td class="p-4">Phạm Văn D</td>
+<td class="p-4 text-on-surface-variant">Lò nướng Bosch Serie 8...</td>
+<td class="p-4 text-right font-data-mono">42,500,000 ₫</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-error-container text-on-error-container">Đã hủy</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column (Narrower - Lists & Alerts) -->
+<div class="space-y-gutter">
+<!-- Top Selling Products -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Sản phẩm bán chạy</h3>
+</div>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="flex items-center gap-4 p-2 rounded hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded bg-surface-variant border border-outline-variant overflow-hidden shrink-0">
+<img alt="Tủ lạnh LG Side by Side Inverter 635L InstaView" class="w-full h-full object-contain p-1" data-alt="Tủ lạnh LG Side by Side Inverter 635L InstaView" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-d6L8eiYmjZC0XkZrDieoUxemLXE60WwvzFwjxhUUnHtIsvo9hg-X7BndwDgjUSBWQGrNG0bynKFsYagcIg3yBlcJkyTkU1BCIeZ9cY-qyd74iL4_-CEsFHhDIhwy86gusMIwAfWS3m7XCzuzzciFV5nXyrsdBb2TS8zoF1DULH4FR9Uf4FoScTNZo0kZFkIt-41iHJN2VUnbfPcAsDUhfC0vS_lJQdm_ZQG4-miRC2eHunRLcuaazetiruApCBdJN3ZGDDhHBwQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">Tủ lạnh LG Side by Side InstaView</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24 đã bán</p>
+</div>
+<div class="text-right shrink-0">
+<span class="font-data-mono text-[13px] font-medium text-on-surface">34.99M</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-4 p-2 rounded hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded bg-surface-variant border border-outline-variant overflow-hidden shrink-0">
+<img alt="Máy giặt sấy thông minh AI Samsung 11kg/7kg" class="w-full h-full object-contain p-1" data-alt="Máy giặt sấy thông minh AI Samsung 11kg/7kg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYctpuoAkp77Na6FgYtxQBx1vg9URAhaKMQU7ikt7ZIpZ05CCAxTAnCyn_pLpr80DFW7SQ4D_IihgXxPEHotITd6jtcYU2M7t7MVZ7UmHKSe6MT6hHXKx0YEMhR1LNinEkdnR8SpJ2-pSZUOFQumfMJQKSyQIstO5aI4kwsqHSoKf4iSxDUKqQZ4azVWOjdusrEWyqcXZgscgL0zbBe75n_EGyXP73N52C4Vw0cn-M5Net21-b0A8vtxmBTx4wgx0gJWRQGOkPOxw"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">Máy giặt sấy thông minh AI Samsung</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">18 đã bán</p>
+</div>
+<div class="text-right shrink-0">
+<span class="font-data-mono text-[13px] font-medium text-on-surface">18.59M</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-4 p-2 rounded hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded bg-surface-variant border border-outline-variant overflow-hidden shrink-0">
+<img alt="Máy hút bụi không dây Dyson V15 Detect Absolute" class="w-full h-full object-contain p-1" data-alt="Máy hút bụi không dây Dyson V15 Detect Absolute" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ0W1E_Uzc4Pu0FwzKjts3daemRz-BDpwhpOBMRJJA231U0jC2rfQ9hn-NFk2vASkrX26wh2cYVsOgoEEcjpmABTQEwUA1JKpNxqcPzqA6nyIAN7cbKq5OqY5VLoaBsovilWx9ETWPFAZhg8_jjv41fH-_r80nCuywj0RCo0cfo7XnxjAxiDeBDVjO1eMCjNnAqeDKRPIg_i9wpCh4WJtilTPqRhzQ7TCfbysmX_KJfYcVDMn9nti49vwg6KzcHf273oy7tTjg848"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">Máy hút bụi Dyson V15 Detect Absolute</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">15 đã bán</p>
+</div>
+<div class="text-right shrink-0">
+<span class="font-data-mono text-[13px] font-medium text-on-surface">21.99M</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 border border-outline-variant rounded font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors uppercase">
+                            Xem báo cáo chi tiết
+                        </button>
+</div>
+<!-- Warranty Requests (Glassmorphism inspired card) -->
+<div class="relative bg-gradient-to-br from-tertiary-fixed to-primary-fixed border border-white/40 rounded-lg p-6 shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-sm overflow-hidden">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-white/20 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary-fixed font-bold">Yêu cầu bảo hành</h3>
+<span class="material-symbols-outlined text-on-tertiary-fixed opacity-70">build</span>
+</div>
+<div class="relative z-10">
+<h2 class="font-display-lg text-display-lg font-bold text-on-tertiary-fixed mb-1">5</h2>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">Cần xử lý trong hôm nay</p>
+</div>
+<button class="relative z-10 mt-6 w-full py-2 bg-white/60 hover:bg-white/80 border border-white/50 rounded font-label-md text-label-md text-on-tertiary-fixed transition-colors uppercase backdrop-blur-md">
+                            Quản lý yêu cầu
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

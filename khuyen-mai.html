@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý Khuyến mãi - LUXE HOME</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="css/admin-common.css"/>
+<link rel="stylesheet" href="css/khuyen-mai.css"/>
+<script src="js/khuyen-mai.js"></script>
+<script src="js/admin-common.js" defer></script>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex bg-primary-container dark:bg-primary-container text-on-primary-fixed dark:text-primary-fixed-dim font-body-md text-body-md fixed left-0 top-0 h-screen w-sidebar-width border-r border-outline-variant dark:border-outline flex-col py-stack-lg z-20">
+<div class="px-gutter mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-on-primary dark:text-inverse-primary">LUXE HOME</h1>
+<p class="text-on-primary-container mt-1">Quản trị hệ thống</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 hover:bg-on-primary-fixed-variant/10 transition-colors cursor-pointer active:opacity-80 transition-all" href="tong-quan.html">
+<span class="material-symbols-outlined">dashboard</span>
+                Tổng quan
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 hover:bg-on-primary-fixed-variant/10 transition-colors cursor-pointer active:opacity-80 transition-all" href="san-pham.html">
+<span class="material-symbols-outlined">inventory_2</span>
+                Sản phẩm
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 hover:bg-on-primary-fixed-variant/10 transition-colors cursor-pointer active:opacity-80 transition-all" href="danh-muc.html">
+<span class="material-symbols-outlined">category</span>
+                Danh mục
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 hover:bg-on-primary-fixed-variant/10 transition-colors cursor-pointer active:opacity-80 transition-all" href="don-hang.html">
+<span class="material-symbols-outlined">shopping_cart</span>
+                Đơn hàng
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 hover:bg-on-primary-fixed-variant/10 transition-colors cursor-pointer active:opacity-80 transition-all" href="khach-hang.html">
+<span class="material-symbols-outlined">group</span>
+                Khách hàng
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 border-l-4 border-secondary text-on-primary bg-on-primary-fixed-variant/10 hover:bg-on-primary-fixed-variant/10 transition-colors cursor-pointer active:opacity-80 transition-all" href="khuyen-mai.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_offer</span>
+                Khuyến mãi
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 hover:bg-on-primary-fixed-variant/10 transition-colors cursor-pointer active:opacity-80 transition-all" href="bao-cao.html">
+<span class="material-symbols-outlined">assessment</span>
+                Báo cáo
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-on-primary-container/20 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 hover:bg-on-primary-fixed-variant/10 transition-colors cursor-pointer active:opacity-80 transition-all" href="tong-quan.html#cai-dat">
+<span class="material-symbols-outlined">settings</span>
+                Cài đặt
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:text-on-primary hover:bg-on-primary-fixed-variant/5 hover:bg-on-primary-fixed-variant/10 transition-colors cursor-pointer active:opacity-80 transition-all" href="../khach-hang/dang-nhap.html">
+<span class="material-symbols-outlined">logout</span>
+                Đăng xuất
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col ml-0 md:ml-sidebar-width w-full relative">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim font-body-lg text-body-lg flex justify-between items-center h-16 px-margin-desktop border-b border-outline-variant dark:border-outline z-10 sticky top-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:scale-95 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20 w-64 transition-all" placeholder="Tìm kiếm khuyến mãi..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:scale-95 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:scale-95 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<button class="text-body-md text-primary font-medium border border-outline-variant rounded-full px-4 py-1.5 hover:bg-surface-container-low transition-colors">
+                    Xem website
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant cursor-pointer ml-2">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of an administrative user, neutral expression, soft lighting, corporate modern aesthetic, subtle grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNj9p73ddnfh3vbkD-pZ6J9GNiOW2txwMznR5Xb_y9ZzbwhPfX20BcPdahYyoqcHX9iiWRvx8B1d6CMv8rfa3dwJOLd15dQgc1yRBR3N1jNCP4Po1HB471JZqldzscMwddbQXawZUGSkKs0PNXW4m6LudGbNvyloymtQ7wuX2Qn7hFxOklVQYqfwyBhux4JkbGWTun7Ooa7KlOvb79l_7z6JY_E-zQlT7sVBW0NwwXEXGgB4Rv9Wa4FSIoGpdqObGKn3VKfhwccNU"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto bg-background p-margin-desktop">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-stack-lg gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-background font-bold tracking-tight">Quản lý Khuyến mãi</h2>
+<p class="text-body-md text-on-surface-variant mt-1">Danh sách và cấu hình các chương trình ưu đãi.</p>
+</div>
+<button class="bg-secondary text-on-secondary font-body-md font-medium px-4 py-2 rounded-DEFAULT hover:bg-secondary/90 transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Tạo khuyến mãi mới
+                </button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Main Data Table (Spans 8 columns on large screens) -->
+<div class="xl:col-span-8 bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden flex flex-col shadow-sm">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Danh sách chương trình</h3>
+<div class="flex gap-2">
+<select class="text-body-sm border border-outline-variant rounded bg-surface-container-lowest px-2 py-1 focus:border-secondary focus:ring-0">
+<option>Tất cả trạng thái</option>
+<option>Đang diễn ra</option>
+<option>Sắp tới</option>
+<option>Đã kết thúc</option>
+</select>
+<button class="p-1 border border-outline-variant rounded hover:bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-label-md text-on-surface-variant uppercase tracking-wider">
+<th class="p-4 font-semibold">Chương trình</th>
+<th class="p-4 font-semibold">Loại</th>
+<th class="p-4 font-semibold">Mức giảm</th>
+<th class="p-4 font-semibold">Thời gian</th>
+<th class="p-4 font-semibold">Trạng thái</th>
+<th class="p-4 font-semibold text-right">Thao tác</th>
+</tr>
+</thead>
+<tbody class="text-body-md divide-y divide-outline-variant/50">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-4">
+<p class="font-medium text-on-surface">Sale Mùa Hè 2024</p>
+<p class="text-body-sm text-on-surface-variant">Mã: SUM24</p>
+</td>
+<td class="p-4"><span class="inline-flex items-center gap-1 bg-primary-fixed/20 text-on-primary-fixed px-2 py-0.5 rounded text-body-sm"><span class="material-symbols-outlined text-[14px]">sell</span> Banner</span></td>
+<td class="p-4 font-data-mono text-on-surface">Lên đến 50%</td>
+<td class="p-4 text-body-sm text-on-surface-variant">
+                                        01/06/2024<br/>30/06/2024
+                                    </td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-md bg-green-100 text-green-800 border border-green-200">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Đang diễn ra
+                                        </span>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-on-surface-variant hover:text-error transition-colors ml-2"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors">
+<td class="p-4">
+<p class="font-medium text-on-surface">Flash Sale Cuối Tuần</p>
+<p class="text-body-sm text-on-surface-variant">Mã: FS-WKND</p>
+</td>
+<td class="p-4"><span class="inline-flex items-center gap-1 bg-secondary-fixed/30 text-on-secondary-fixed px-2 py-0.5 rounded text-body-sm"><span class="material-symbols-outlined text-[14px]">bolt</span> Flash Sale</span></td>
+<td class="p-4 font-data-mono text-on-surface">Giảm 200K</td>
+<td class="p-4 text-body-sm text-on-surface-variant">
+                                        15/06/2024<br/>17/06/2024
+                                    </td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-md bg-yellow-100 text-yellow-800 border border-yellow-200">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span> Sắp tới
+                                        </span>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-on-surface-variant hover:text-error transition-colors ml-2"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-4">
+<p class="font-medium text-on-surface">Voucher Khách Mới</p>
+<p class="text-body-sm text-on-surface-variant">Mã: NEWBIE50</p>
+</td>
+<td class="p-4"><span class="inline-flex items-center gap-1 bg-tertiary-fixed/30 text-on-tertiary-fixed px-2 py-0.5 rounded text-body-sm"><span class="material-symbols-outlined text-[14px]">redeem</span> Coupon</span></td>
+<td class="p-4 font-data-mono text-on-surface">50% (Tối đa 100K)</td>
+<td class="p-4 text-body-sm text-on-surface-variant">
+                                        01/01/2024<br/>31/12/2024
+                                    </td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-md bg-green-100 text-green-800 border border-green-200">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Đang diễn ra
+                                        </span>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-on-surface-variant hover:text-error transition-colors ml-2"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors opacity-60">
+<td class="p-4">
+<p class="font-medium text-on-surface">Lễ 30/4 - 1/5</p>
+<p class="text-body-sm text-on-surface-variant">Mã: HOLIDAY</p>
+</td>
+<td class="p-4"><span class="inline-flex items-center gap-1 bg-primary-fixed/20 text-on-primary-fixed px-2 py-0.5 rounded text-body-sm"><span class="material-symbols-outlined text-[14px]">sell</span> Banner</span></td>
+<td class="p-4 font-data-mono text-on-surface">Giảm 15% toàn sàn</td>
+<td class="p-4 text-body-sm text-on-surface-variant">
+                                        25/04/2024<br/>05/05/2024
+                                    </td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-md bg-surface-container-high text-on-surface-variant border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Đã kết thúc
+                                        </span>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-outline-variant bg-surface flex justify-between items-center text-body-sm text-on-surface-variant">
+<span>Hiển thị 1-4 của 24 chương trình</span>
+<div class="flex gap-1">
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container-low disabled:opacity-50">Trước</button>
+<button class="px-2 py-1 border border-outline-variant rounded bg-secondary text-on-secondary">1</button>
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container-low">2</button>
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container-low">3</button>
+<button class="px-2 py-1 border border-outline-variant rounded hover:bg-surface-container-low">Sau</button>
+</div>
+</div>
+</div>
+<!-- Create/Edit Form Widget (Spans 4 columns) -->
+<div class="xl:col-span-4 bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm flex flex-col h-fit sticky top-stack-lg">
+<div class="p-4 border-b border-outline-variant bg-surface">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Biểu mẫu Khuyến mãi</h3>
+<p class="text-body-sm text-on-surface-variant mt-1">Tạo mới hoặc chỉnh sửa điều kiện áp dụng.</p>
+</div>
+<form class="p-4 flex flex-col gap-4">
+<!-- Tên chương trình -->
+<div>
+<label class="block text-body-sm font-semibold text-on-surface mb-1">Tên chương trình *</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20 transition-all" placeholder="Nhập tên khuyến mãi" type="text"/>
+</div>
+<!-- Loại khuyến mãi -->
+<div>
+<label class="block text-body-sm font-semibold text-on-surface mb-1">Loại khuyến mãi *</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-body-md focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20 transition-all appearance-none">
+<option>Banner Sale (Toàn sàn/Danh mục)</option>
+<option>Flash Sale (Giờ vàng)</option>
+<option>Coupon (Mã giảm giá)</option>
+</select>
+</div>
+<!-- Mức giảm & Điều kiện -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-body-sm font-semibold text-on-surface mb-1">Mức giảm</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded pl-3 pr-8 py-2 text-body-md font-data-mono focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20 transition-all text-right" placeholder="0" type="number"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant">%</span>
+</div>
+</div>
+<div>
+<label class="block text-body-sm font-semibold text-on-surface mb-1">Giảm tối đa</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded pl-3 pr-10 py-2 text-body-md font-data-mono focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20 transition-all text-right" placeholder="0" type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-sm">VNĐ</span>
+</div>
+</div>
+</div>
+<!-- Thời gian áp dụng -->
+<div>
+<label class="block text-body-sm font-semibold text-on-surface mb-1">Thời gian áp dụng</label>
+<div class="flex items-center gap-2">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-body-sm text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20" type="date"/>
+<span class="text-on-surface-variant">-</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-body-sm text-on-surface-variant focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20" type="date"/>
+</div>
+</div>
+<!-- Sản phẩm áp dụng (Danh sách mô phỏng) -->
+<div class="border border-outline-variant rounded-lg p-3 bg-surface-container-low/30">
+<label class="block text-body-sm font-semibold text-on-surface mb-2 flex justify-between items-center">
+                                Sản phẩm áp dụng
+                                <button class="text-secondary text-body-sm hover:underline flex items-center gap-1" type="button"><span class="material-symbols-outlined text-[16px]">add_circle</span> Chọn</button>
+</label>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1 bg-surface-container-highest px-2 py-1 rounded text-body-sm border border-outline-variant/50">
+                                    Tủ lạnh LG InstaView <button class="text-on-surface-variant hover:text-error" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 bg-surface-container-highest px-2 py-1 rounded text-body-sm border border-outline-variant/50">
+                                    Máy giặt sấy Samsung AI <button class="text-on-surface-variant hover:text-error" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 bg-surface-container-highest px-2 py-1 rounded text-body-sm border border-outline-variant/50 text-on-surface-variant">
+                                    +15 sản phẩm khác
+                                </span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex justify-end gap-3 mt-4 pt-4 border-t border-outline-variant">
+<button class="px-4 py-2 border border-primary text-primary font-body-md font-medium rounded hover:bg-surface-container-low transition-colors" type="button">
+                                Hủy bỏ
+                            </button>
+<button class="px-4 py-2 bg-secondary text-on-secondary font-body-md font-medium rounded hover:bg-secondary/90 transition-colors shadow-sm" type="submit">
+                                Lưu khuyến mãi
+                            </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</main>
+</body></html>
